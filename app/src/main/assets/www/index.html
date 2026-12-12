@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#ffca28">
+<title>Pasos de Código</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===================== PORTADA ===================== -->
+<section id="home" class="screen menu-bg active">
+  <div class="home-wrap">
+    <canvas id="homeKid" width="220" height="260"></canvas>
+    <div class="home-text">
+      <h1>Pasos de Código</h1>
+      <p class="subtitle">¡Ayuda a Nico a llegar a su destino programando sus pasos!</p>
+      <button class="big-btn green" data-go="modes">▶ Jugar</button>
+    </div>
+  </div>
+  <div class="settings">
+    <button class="pill" id="btnVoice"></button>
+    <button class="pill" id="btnSound"></button>
+    <button class="pill" id="btnTeacher"></button>
+    <button class="pill" id="btnReset">↺ Borrar progreso</button>
+  </div>
+</section>
+
+<!-- ===================== MODO DE JUEGO ===================== -->
+<section id="modes" class="screen menu-bg">
+  <button class="round-btn back" data-back>◀</button>
+  <div class="panel">
+    <h2>Modo de juego</h2>
+    <div class="mode-grid" id="modeGrid"></div>
+  </div>
+</section>
+
+<!-- ===================== ESCENARIO ===================== -->
+<section id="scenes" class="screen menu-bg">
+  <button class="round-btn back" data-back>◀</button>
+  <div class="panel">
+    <h2 id="scenesTitle">Elige un escenario</h2>
+    <div class="scene-row" id="sceneRow"></div>
+  </div>
+</section>
+
+<!-- ===================== NIVELES ===================== -->
+<section id="levels" class="screen menu-bg">
+  <button class="round-btn back" data-back>◀</button>
+  <div class="panel">
+    <h2 id="levelsTitle"></h2>
+    <div class="level-grid" id="levelGrid"></div>
+  </div>
+</section>
+
+<!-- ===================== JUEGO ===================== -->
+<section id="game" class="screen">
+  <canvas id="board"></canvas>
+  <div class="hud">
+    <button class="round-btn" id="btnInfo" title="Información">i</button>
+    <div class="mission" id="missionChip"></div>
+    <button class="round-btn" id="btnHint" title="Pista">💡</button>
+    <button class="round-btn" id="btnSay" title="Escuchar">🔊</button>
+    <button class="round-btn" id="btnHome" title="Niveles">⌂</button>
+  </div>
+  <div class="bar" id="bar">
+    <div class="palette" id="palette"></div>
+    <div class="program" id="program"></div>
+    <div class="controls">
+      <button class="ctrl play" id="btnPlay" title="Ejecutar">▶</button>
+      <button class="ctrl stop" id="btnStop" title="Volver al inicio">⟲</button>
+      <button class="ctrl trash" id="btnTrash" title="Borrar bloque">🗑</button>
+    </div>
+  </div>
+</section>
+
+<canvas id="fx"></canvas>
+
+<!-- ===================== VENTANA EMERGENTE ===================== -->
+<div id="modal" class="modal hidden">
+  <div class="card" id="modalCard">
+    <button class="round-btn small say" id="modalSay">🔊</button>
+    <div id="modalBody"></div>
+    <div class="modal-actions" id="modalActions"></div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="game.js"></script>
+</body>
+</html>
