@@ -1,0 +1,48 @@
+name: Compilar APK
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: android-actions/setup-android@v3
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Compilar el APK
+        run: |
+          gradle assembleRelease --no-daemon
+          cp app/build/outputs/apk/release/app-release.apk PasosDeCodigo.apk
+
+      - name: Guardar el APK en la ejecución
+        uses: actions/upload-artifact@v4
+        with:
+          name: PasosDeCodigo-APK
+          path: PasosDeCodigo.apk
+
+      - name: Publicar el APK en "Releases"
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.${{ github.run_number }}
+          name: Pasos de Código v1.${{ github.run_number }}
+          body: |
+            Descarga **PasosDeCodigo.apk** (en "Assets") e instálalo en las tabletas Android.
+            La primera vez, Android pedirá permitir la instalación de apps de origen desconocido.
+          files: PasosDeCodigo.apk
+          make_latest: true
